@@ -2,16 +2,8 @@ name: Data refresh
 
 # Regenerates the static data artifacts the portal charts read.
 #
-# CADENCE: daily at 06:00 UTC. The BTC daily series buckets by UTC day, so the
-# previous day is only final after 00:00 UTC; the London gold fix for that day
-# is published by mid afternoon London time the day before. Running at 06:00 UTC
-# means a run always sees fully closed days, never a half formed one. The
-# monthly inflation series are picked up on the day they are released; polling
-# once a day is far more often than they change, and costs nothing when they do
-# not.
+# CADENCE: manual runs only. The daily schedule is switched off (ACO-T10300).
 on:
-  schedule:
-    - cron: "0 6 * * *"
   workflow_dispatch:
     inputs:
       reason:
